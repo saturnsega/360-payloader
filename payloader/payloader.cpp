@@ -237,7 +237,7 @@ BOOL doesFileOrDirectoryExist(LPCSTR path, BOOL isDirectory) {
 	HANDLE test;
 
 	if(isDirectory) test = CreateFile(path, GENERIC_READ, 0, NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
-	else test = CreateFile(payloadXEX, GENERIC_READ, 0, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+	else test = CreateFile(path, GENERIC_READ, 0, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
 
 	if (test == INVALID_HANDLE_VALUE) return FALSE;
 	
@@ -265,13 +265,13 @@ VOID __cdecl main()
 			if (showErrMsg(8) == 0) XLaunchNewImage(payloadXEX, 0);
 			else {
 				deleteSymLink("XEX:");
-				XLaunchNewImage(XLAUNCH_KEYWORD_DASH, 0);
+				XLaunchNewImage(XLAUNCH_KEYWORD_DEFAULT_APP, 0);
 			}
 		}
 
 		showErrMsg(9);
 		deleteSymLink("XEX:");
-		XLaunchNewImage(XLAUNCH_KEYWORD_DASH, 0);
+		XLaunchNewImage(XLAUNCH_KEYWORD_DEFAULT_APP, 0);
 	}
 
 	// parse cfg
@@ -279,7 +279,7 @@ VOID __cdecl main()
 
 	if (result != 0) {
 		showErrMsg(result);
-		XLaunchNewImage(XLAUNCH_KEYWORD_DASH, 0);
+		XLaunchNewImage(XLAUNCH_KEYWORD_DEFAULT_APP, 0);
 	}
 
 	if (noSignIn == 2) {
@@ -329,7 +329,7 @@ VOID __cdecl main()
 				if (showErrMsg(4) == 0) XLaunchNewImage(payloadXEX, 0);
 				else {
 					deleteSymLink("XEX:");
-					XLaunchNewImage(XLAUNCH_KEYWORD_DASH, 0);
+					XLaunchNewImage(XLAUNCH_KEYWORD_DEFAULT_APP, 0);
 				}
 			}
 		}
@@ -341,5 +341,5 @@ VOID __cdecl main()
 
 	deleteSymLink("XEX:");
 
-	XLaunchNewImage(XLAUNCH_KEYWORD_DASH, 0);
+	XLaunchNewImage(XLAUNCH_KEYWORD_DEFAULT_APP, 0);
 }
