@@ -18,6 +18,10 @@ Payloader must be configured manually via the "payloadercfg.ini" file. A templat
 
 Runner is an optional payload intended to load payloader from a directory other than BadUpdatePayload when used with Bad Update. It's only needed with certain configurations.
 
+## Known Bugs:
+
+Selecting "Return to dashboard" during Bad Update crashes. This option works fine after patches have been applied. Dunno why.
+
 ## Other info
 
 **This is not safe to use online!** Disconnect your console from the internet before using, unless you have already loaded another payload that enables liveblock / are using JTAG/RGH. Only connect back online once liveblock has been enabled.
